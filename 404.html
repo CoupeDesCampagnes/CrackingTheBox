@@ -14,7 +14,6 @@
     <script>
         async function loadPage() {
             const uri = window.location.pathname;
-            console.log(uri);
             const link = `http://localhost:3333/api/html_request`;
             const response = await fetch(link, {
                 method: "POST",
@@ -26,8 +25,6 @@
                 })
             });
             const html_requested = await response.text();
-            document.getElementById('uri').textContent = uri;
-            document.getElementById('api_link').textContent = link;
             document.getElementById('content').innerHTML = html_requested;
         }
 
