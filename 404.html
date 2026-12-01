@@ -5,13 +5,39 @@
     <title>Mon site</title>
 </head>
 <body>
-    <p>404 - Page non trouvée</p>
-    <p id="uri"></p>
+    <div id="content">
+        <p>404 - Page non trouvée</p>
+        <p id="uri"></p>
+    </div>
+
     <script>
         const uri = window.location.pathname;
 
         console.log(uri);
+
         document.getElementById('uri').textContent = uri;
+
+        async function fetchHtml() {
+            try {
+                const response = await fetch(
+                    `API_uri/html_request?uri=${encodeURIComponent(uri)}`
+                );
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error: ${response.status}`);
+                }
+
+                const html_requested = await response.text();
+
+                // Inject the returned HTML into the page
+                document.getElementById('content').innerHTML = html_requested;
+
+            } catch (error) {
+                console.error('API request failed:', error);
+            }
+        }
+
+        fetchHtml();
     </script>
-</body> 
+</body>
 </html>
