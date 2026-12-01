@@ -20,7 +20,7 @@
         async function fetchHtml() {
             try {
                 const response = await fetch(
-                    `API_uri/html_request?uri=${encodeURIComponent(uri)}`
+                    `http://localhost:3333/api/html_request?uri=${encodeURIComponent(uri)}`
                 );
 
                 if (!response.ok) {
