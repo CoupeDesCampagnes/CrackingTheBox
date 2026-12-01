@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -13,18 +14,25 @@
     </div>
 
     <script>
-        const uri = window.location.pathname;
+        async function loadPage() {
+            const uri = window.location.pathname;
 
-        console.log(uri);
+            console.log(uri);
 
-        document.getElementById('uri').textContent = uri;
-        const link = `http://localhost:3333/api/html_request?uri=${encodeURIComponent(uri)}`;
-        const response = await fetch(
-            `http://localhost:3333/api/html_request?uri=${encodeURIComponent(uri)}`
-            );
-        document.getElementById('api_link').innerHTML = link;
-        // Inject the returned HTML into the page
-        document.getElementById('content').innerHTML = html_requested;
+            document.getElementById('uri').textContent = uri;
+
+            const link = `http://localhost:3333/api/html_request?uri=${encodeURIComponent(uri)}`;
+
+            document.getElementById('api_link').textContent = link;
+
+            const response = await fetch(link);
+
+            const html_requested = await response.text();
+
+            document.getElementById('content').innerHTML = html_requested;
+        }
+
+        loadPage();
     </script>
 </body>
 </html>
