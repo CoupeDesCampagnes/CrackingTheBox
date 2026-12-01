@@ -23,9 +23,9 @@
                 headers: {
                 "Content-Type": "application/json"
                 },
-                body: {
-                    url = uri
-                }
+                body: JSON.stringify({
+                    url: uri
+                })
             });
             const html_requested = await response.text();
             document.getElementById('uri').textContent = uri;
