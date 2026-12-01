@@ -1,1 +1,17 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mon site</title>
+</head>
+<body>
+    <p>404 - Page non trouvée</p>
+    <p id="uri"></p>
+    <script>
+        const uri = window.location.pathname;
 
+        console.log(uri);
+        document.getElementById('uri').textContent = uri;
+    </script>
+</body> 
+</html>
