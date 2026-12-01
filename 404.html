@@ -18,16 +18,13 @@
         console.log(uri);
 
         document.getElementById('uri').textContent = uri;
-
-        async function fetchHtml() {
-            const link = `http://localhost:3333/api/html_request?uri=${encodeURIComponent(uri)}`;
-            const response = await fetch(
-                `http://localhost:3333/api/html_request?uri=${encodeURIComponent(uri)}`
-                );
-            document.getElementById('api_link').innerHTML = link;
-            // Inject the returned HTML into the page
-            document.getElementById('content').innerHTML = html_requested;
-        }
+        const link = `http://localhost:3333/api/html_request?uri=${encodeURIComponent(uri)}`;
+        const response = await fetch(
+            `http://localhost:3333/api/html_request?uri=${encodeURIComponent(uri)}`
+            );
+        document.getElementById('api_link').innerHTML = link;
+        // Inject the returned HTML into the page
+        document.getElementById('content').innerHTML = html_requested;
     </script>
 </body>
 </html>
