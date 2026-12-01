@@ -30,10 +30,7 @@
                 headers: {
                 "Content-Type": "application/json"
                 },
-                body: JSON.stringify({
-                id: 123,
-                name: "test"
-                })
+                body: uri
             });
 
             const html_requested = await response.text();
