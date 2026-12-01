@@ -21,11 +21,20 @@
 
             document.getElementById('uri').textContent = uri;
 
-            const link = `http://localhost:3333/api/html_request?uri=${encodeURIComponent(uri)}`;
+            const link = `http://localhost:3333/api/html_request`;
 
             document.getElementById('api_link').textContent = link;
 
-            const response = await fetch(link);
+            const response = await fetch(link, {
+                method: "GET",
+                headers: {
+                "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                id: 123,
+                name: "test"
+                })
+            });
 
             const html_requested = await response.text();
 
