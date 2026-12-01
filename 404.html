@@ -21,9 +21,11 @@
             const response = await fetch(link, {
                 method: "POST",
                 headers: {
-                "Content-Type": "application/text"
+                "Content-Type": "application/json"
                 },
-                body: uri
+                body: {
+                    url = uri;
+                }
             });
             const html_requested = await response.text();
             document.getElementById('uri').textContent = uri;
