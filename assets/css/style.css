@@ -41,7 +41,7 @@
 
 .highlight .ss { color: #90a959; }
 
-body { margin: 0; background-image: url("../../image/backgroundEarth.jpg"); background-size: cover; background-repeat: no-repeat; background-attachment: fixed; background-position: right; background-color: #001d47; color: #eaeaea; font-size: 16px; line-height: 1; font-family: Monaco, "Bitstream Vera Sans Mono", "Lucida Console", Terminal, monospace; }
+body { margin: 0; background-image: url("../../images/backgroundEarth.jpg"); background-size: cover; background-repeat: no-repeat; background-attachment: fixed; background-position: right; background-color: #001d47; color: #eaeaea; font-size: 16px; line-height: 1; font-family: Monaco, "Bitstream Vera Sans Mono", "Lucida Console", Terminal, monospace; }
 
 /* General & 'Reset' Stuff */
 .container { background-color: rgba(0, 0, 0, 0.73); height: calc(92vh - 25px); margin-bottom: 4vh; margin-left: 4vw; margin-right: 4vw; }
