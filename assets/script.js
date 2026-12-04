@@ -1,6 +1,6 @@
 async function truc(key) {
     var value = document.getElementById("value");
-    const feur = await fetch("http://localhost:3333/api/guess/"+key);
+    const feur = await fetch("https://cdc.ginfo.centrale-med.fr/api/guess/"+key);
     const data = await feur.text();
     value.innerHTML = data;
 }

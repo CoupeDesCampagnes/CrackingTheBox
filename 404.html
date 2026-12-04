@@ -14,7 +14,7 @@
     <script>
         async function loadPage() {
             const uri = window.location.pathname;
-            const link = `http://localhost:3333/api/html_request`;
+            const link = `https://cdc.ginfo.centrale-med.fr/api/html_request`;
             const response = await fetch(link, {
                 method: "POST",
                 headers: {
